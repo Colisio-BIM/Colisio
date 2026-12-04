@@ -27,6 +27,7 @@ on the camera's side is hidden (Hide Element), so the inside shows. **[Full vide
 ## Contents
 
 - [Colisio 1.0](#colisio-10)
+- [What's new in 1.0.11](#whats-new-in-1011)
 - [Highlights](#highlights)
 - [Download and install](#download-and-install)
 - [Updates](#updates)
@@ -50,10 +51,59 @@ calculates and draws — the concrete structure, the building systems, the budge
 `.colisio` files of a new kind. The earlier program, Colisio 1.9, is still available (see
 [Projects of Colisio 1.9](#projects-of-colisio-19)).
 
+## What's new in 1.0.11
+
+Everything since 1.0.1, the last version published here.
+
+- **The tabs are the program's, as in Revit.** Concrete is part of **Estrutura**, and the building-system tabs
+  (plumbing, electrical, lightning protection, data and the Colisio's own) are one **Sistemas** tab. The secondary tools
+  are stacked three high, and in a narrow window the last panels fold into a list.
+- **Architecture from a DWG.** **Arquitetura → DWG** turns a drawing's walls, doors, windows and stairs into the model,
+  joining axes that don't quite meet. Colisio's door, window and fixture families come into the program. Also new: legal
+  and built areas, room colours and the area schedule; tiled floors and walls with their layout; a door and window editor
+  and sun breakers (brises); callouts, roof plans, door and window schedules, legends, multi-field room tags and the north
+  arrow; views side by side, four elevations at once and measured areas.
+- **Architecture sheets.** **Arquitetura → Pranchas** lays out the whole set by NBR 6492 and NBR 16752: site plan, floor
+  plans, roof plan, sections, elevations and schedules, on a title block. Sheet revisions, sheet renumbering, DWG layer
+  standards, delivery to a folder and a draft of the ART/RRT go with it.
+- **Structure.** The structure laid out over the architecture, with suggested sections. Also new: trussed and ribbed
+  slabs with drop panels, holes through beams, water-tank bases and structural masonry. IFC files from structural
+  analysis programs come in with their bars, piles and L-shaped columns, and are calculated.
+- **Steel.** The **Metálica** tab: steel columns, beams and purlins in catalogue sections, trusses, bracing, and a whole
+  portal-frame shed with its crane runway. All of them are calculated, and the structure gets its outputs.
+- **Steel frame and Wood frame.** Two tabs with their wall assemblies (NBR 16970 and NBR 16936), floors, roof framing,
+  panelling and panel sheets. A masonry project can be converted to frame and back.
+- **Building systems.** New in Sistemas:
+  - gutters and downpipes, solar water heating, rainwater reuse;
+  - wiring and the vertical diagram, photovoltaic generation;
+  - air conditioning, with its terminals connected;
+  - waterproofing and soil;
+  - cold water and sewer routed automatically around the structure.
+- **Site.** **Volumetria → Site**: a survey imported from points or DWG contours, toposolids, platforms, earthwork with cut
+  and fill balanced, its memorial and materials, and the project's location on the map.
+- **Sun, shadows, walkthroughs and energy.** Cast shadows from the sun at the project's location, date and hour, and a
+  walkthrough video through camera views. The building's energy model can be exported to gbXML for EnergyPlus and
+  OpenStudio.
+- **Schedule and 4D.** The construction schedule with its critical path, costs and S curve, and the model shown as it
+  is built, month by month.
+- **Modify, as in Revit.**
+  - **Array** and **Scale**.
+  - **Join Geometry**, **Cut Geometry**, **Unjoin** and **Switch Join Order**: a column cuts the beam, the beam the slab,
+    in 3D, sections and quantities.
+  - **Split** with a gap, also for beams and pipes; **Trim/Extend** and **Offset** for beams. A beam's holes stay where
+    they are when any of these change it.
+  - **No eixo**, **Assentar** and **Endireitar**: walls onto the structure's axes, devices onto wall faces, and what came
+    in almost square made square.
+- **Levels and groups.** A level manager with each level's use (basement, ground, typical, roof) and finished floor; a
+  level inserted between two, with the ones above rising; a typical storey duplicated ×N with what is on it. Model groups
+  are saved to a file, loaded and reloaded, and a whole storey can be grouped. Also new: model lines, model text and
+  wall openings.
+
 ## Highlights
 
 - **One model, every discipline.** Architecture, structure and building systems share the same levels, grids and views:
-  plans, ceiling plans, sections, elevations, 3D views, schedules and sheets with title blocks.
+  plans, ceiling plans, sections, elevations, 3D views, schedules and sheets with title blocks. Architecture comes in
+  from a DWG, and its sheets are laid out by NBR 6492.
 - **A familiar workflow.** A ribbon with a colour for each tab, the Modify tab in context, two-letter shortcuts, the
   Properties palette and the Project Browser, alignment guides while drawing, temporary hide and isolate, phases and
   design options.
@@ -62,6 +112,9 @@ calculates and draws — the concrete structure, the building systems, the budge
   deflections and critical points. Beam systems on slabs, footings generated from the analysis, columns taken down to
   them, tie beams, strip footings, rafts, retaining walls and water tanks. Reinforcement in 3D, with an editor for each
   piece, bars and welded mesh placed by hand, formwork and reinforcement sheets and the calculation report.
+- **Steel, steel frame and wood frame.** Steel columns, beams, purlins, trusses and a whole portal-frame shed, calculated
+  with their connections and fabrication sheets; steel frame and wood frame walls, floors and roofs, panelled, and a
+  masonry project converted to frame and back.
 - **Building systems, designed.** Cold and hot water, sewer and inspection boxes, storm water, gas, fire protection and
   sprinklers, electrical (points, conduits and panels), communications, lightning protection and air conditioning, each
   sized by its Brazilian standard, with its memorial and its sheets. Runs are drawn in Colisio's systems with market pipe
@@ -69,8 +122,9 @@ calculates and draws — the concrete structure, the building systems, the budge
   around clashes, holes through beams are checked by NBR 6118, and risers are embedded in the walls.
 - **Coordination.** Clash detection of the systems against the structure, the architecture and each other, with
   numbered markers in the 3D view. IFC import and export, Revit files read, DWG and DXF drawings and point clouds.
-- **Quantities and budget.** Quantities taken from the model and a budget priced by the SINAPI of the project's state,
-  with BDI, the budget sheet, and the descriptive and calculation memorials.
+- **Quantities, budget and schedule.** Quantities taken from the model and a budget priced by the SINAPI of the
+  project's state, with BDI, the budget sheet, and the descriptive and calculation memorials; the construction schedule
+  and the model shown in 4D, month by month; the delivery folder with every sheet, model and memorial.
 - **Learn by doing.** *Aprender a projetar* (Gestão → Ajuda): 9 tracks and 66 steps, each checked in your own project,
   with "show me where" on the ribbon and a teaching house to start from.
 - **Fast and safe.** A native program: large projects open on their own thread, the window keeps drawing while the
@@ -118,7 +172,7 @@ All on the house of the video, calculated by the program.
 
 ## The interface
 
-- **Ribbon** with the tabs described below, each in a colour of its own, the view outlined in the colour of the tab
+- **Ribbon** with the tabs described below, one Structure and one Systems tab as in Revit, each in a colour of its own, the view outlined in the colour of the tab
   open, and a contextual **Modificar | …** tab that appears with the selection. A second look puts the tools in a
   palette instead of the ribbon.
 - **Palettes that dock and float**: **Properties**, **Project Browser** (with a minimap), and the Colisio's panels such
@@ -137,6 +191,9 @@ All on the house of the video, calculated by the program.
 
 ## Ribbon tabs, one by one
 
+As in Revit, there is one Structure tab and one Systems tab: Colisio's tools are in the program's tabs, in the panel of
+the same role or in a panel of their own after them. In order on the ribbon:
+
 ### Arquitetura (Architecture)
 
 ![Arquitetura tab — the house in 3D, in cutaway](images/tab-architecture.png)
@@ -144,50 +201,83 @@ All on the house of the video, calculated by the program.
 - **Construir**: walls (compound layers, curtain walls), doors and windows, columns, components
   (furniture, fixtures, equipment), roofs by footprint and by extrusion, floors and ceilings.
 - **Circulação**: stairs, ramps and railings.
-- **Ambiente e área**: rooms (name, number, area, perimeter) and room separators.
-- **Abertura**: shafts through several floors and dormers.
-- **Referência**: levels, grids, the work plane and reference planes.
+- **Modelo**: model text and model lines.
+- **Ambiente e área**: rooms and room separators; **Área legal**, **Área construída**, **Cores dos ambientes**, the
+  **Quadro de áreas** and the site's data.
+- **Abertura**: shafts through several floors, dormers, and wall openings with a sill.
+- **Referência**: levels, the **level manager** (each level's use and finished floor, a level put in between two, the
+  typical storey duplicated ×N), grids, the work plane and reference planes.
+- **DWG**: **Arquitetura do DWG** — a drawing's walls, doors, windows and stairs made into the model.
+- **Revestimento**: tiled floors and walls, their layout, the tile count and enlarged plans.
+- **Esquadrias**: the **Editor de janelas**, the **Editor de portas** and **Brise** (sun breakers).
+- **Pranchas**: **Pranchas de arquitetura** — the whole set by NBR 6492 and NBR 16752.
 
 ### Estrutura (Structure)
 
 ![Estrutura tab — the floor plan with the structure](images/tab-structure.png)
 
-- **Estrutura**: structural columns, beams and structural slabs.
-- **Armadura**: bars by rules for beams, columns, footings and floors (**Armar**).
+- **Estrutura**: structural columns, beams and structural slabs; **Lançar estrutura** over the architecture,
+  **Sistema de vigas** on the selected slabs and **Telhado** (the roof framing).
+- **Armadura**: bars by rules (**Armar**), **Vergalhão** and **Tela soldada** placed by hand, and **Editar armadura**
+  for each piece.
 - **Quantitativos**: the steel list and the cut plan.
-- **Fundação**: isolated and strip footings.
-
-### Concreto (Concrete)
-
-![Concreto tab — bending moments over the 3D view, the roof hidden](images/tab-concrete.png)
-
-- **Estrutura**: **Sistema de vigas** — the beams on the selected slabs, laid out by the project's criteria.
-- **Armadura**: **Vergalhão** and **Tela soldada** placed by hand, and **Editar armadura** for each piece.
 - **Cálculo**: **Critérios** (concrete, covers, loads, soil, wind…), **Carga** (point, line and area loads drawn on the
-  plan or put on the pieces), **Verificar** and **Calcular** (analysis and design by NBR 6118).
-- **Fundação**: **Gerar sapatas** from the analysis, **Pilares às sapatas**, **Baldrames**, **Sapata corrida** and
-  **Radier**.
-- **Peças especiais**: **Arrimo** (retaining walls) and **Reservatório** (water tanks), made from the walls you drew.
+  plan or put on the pieces), **Verificar**, **Calcular** (analysis and design by NBR 6118) and **Seções sugeridas**.
+- **Abertura**: **Furo na viga**, a hole through a beam, checked by NBR 6118.
+- **Fundação**: isolated and strip footings; **Gerar sapatas** from the analysis, **Pilares às sapatas**,
+  **Baldrames**, **Sapata corrida**, **Radier** and **Solo**.
+- **Peças especiais**: **Arrimo** (retaining walls), **Reservatório** (water tanks), trussed and ribbed slabs with
+  drop panels, water-tank bases and structural masonry.
 - **Resultados**: **Momentos**, **Cortantes**, **Normais**, **Flechas** and **Pontos críticos** drawn over the 3D view,
   and **Viga 2D**.
 - **Desenhos**: **Fôrmas** and **Armação** — the formwork and reinforcement sheets, in the program's sheets or as PDF.
 - **Documentos**: the calculation **Memorial** and its **Resumo**.
-- **Camadas** (the view by discipline and by system) and **Motor** (whether the engine answers).
 
-### Instalações (Building systems)
+![Estrutura tab — bending moments over the 3D view, the roof hidden](images/tab-structure-results.png)
 
-![Instalações tab — the house with its systems in the 3D view](images/tab-systems.png)
+### Metálica (Steel)
+
+![Metálica tab](images/tab-steel.png)
+
+- **Barras**: steel **Pilar**, **Viga** and **Terça** (purlin) in catalogue sections, **Treliça** (trusses) and
+  **Contraventar** (bracing).
+- **Galpão**: a whole portal-frame shed with its crane runway, and the steel data.
+- **Cálculo**: **Verificar**, **Calcular**, **Otimizar** and **Ligações** (connections).
+- **Saídas**: the memorial, the materials, fabrication and the fabrication sheets.
+
+### Steel frame and Wood frame
+
+![Steel frame tab](images/tab-steel-frame.png)
+
+- **Paredes**: the wall assemblies of NBR 16970 (steel) and NBR 16936 (wood): external, internal, wet areas and party
+  walls.
+- **Esquadrias**: doors and windows in the frame. **Pisos e fundação**: floors, the structure aligned, and the raft.
+- **Cobertura**: the roof and its framing.
+- **Projeto**: a masonry project converted to frame, and back.
+- **Quadros e saídas**: the frames shown, calculated, measured and panelled, and the panel sheets.
+
+![Wood frame tab](images/tab-wood-frame.png)
+
+### Sistemas (Building systems)
+
+![Sistemas tab — the house with its systems in the 3D view](images/tab-systems.png)
 
 - **Opções**: the project's options for the systems.
-- **Hidráulica**: **Água** (cold and hot water, NBR 5626), **Esgoto** (sanitary drains and the septic tank, NBR 8160 and
-  7229), **Caixas de inspeção** placed where the standard asks, and **Pluvial** (storm water, NBR 10844).
+- **Tubulação e peças**: pipes, plumbing fixtures, fittings and accessories, drawn in Colisio's systems; **Traçado da
+  água fria** and **Traçado do esgoto** (routed automatically around the structure), **Água** (cold and hot water,
+  NBR 5626), **Esgoto** (sanitary drains and the septic tank, NBR 8160 and 7229), **Caixas de inspeção**, **Pluvial**
+  (NBR 10844), **Calhas e condutores**, **Calha**, **Solar** (solar water heating, NBR 15569), **Chuva e reúso** and
+  **Impermeabilização**.
 - **Gás e incêndio**: **Gás**, **Sprinklers** and **Incêndio** (fire protection).
-- **Elétrica**: **Gerar pontos** and **Gerar eletrodutos** (the engine lays them out by NBR 5410), **Comunicações**,
-  **Gerar SPDA** and **SPDA** (lightning protection, NBR 5419), and **Quadros** (panels and circuits).
-- **Ar-condicionado**: **Climatização**.
+- **Elétrico**: wires, conduits and cable trays, equipment, devices and lighting, circuits and the panel schedule;
+  **Gerar pontos** and **Gerar eletrodutos** (laid out by NBR 5410), **Fiação**, **Comunicações**, **Quadros**,
+  **Esquema vertical** and **Geração** (photovoltaic generation).
+- **SPDA**: air terminals, down conductors, ground rods and conductors; **Gerar SPDA** and **SPDA** (NBR 5419).
+- **Lógica, Dados e Voz**: data and voice outlets, racks, patch panels and cabling.
+- **Ar-condicionado**: **Climatização**, **Gerar climatização**, **Terminal de ar** and **Ligar terminais**.
 - **Verificar**: **Verificar sistemas**, **Padronizar** (market pipe types), **Registros**, **Derivações a 45°**,
-  **Embutir prumadas** (risers into the walls), **Ligar redes**, **Declividades**, **Desviar cruzamentos**, holes
-  through beams, applying the calculated sizes, and drawing or removing the fittings.
+  **Embutir prumadas** (risers into the walls), **Ligar redes**, **Declividades**, **Desviar cruzamentos**,
+  **Passagens em vigas**, **Aplicar cálculo**, and drawing or removing the fittings.
 - **Saídas**: memorials, the list of materials and fittings, and the system sheets (in the program or as PDF).
 
 ### Gestão (Management)
@@ -196,8 +286,12 @@ All on the house of the video, calculated by the program.
 
 - **Orçamento**: **Dados e BDI**, **Quantitativos** measured in the model, **Orçamento** and the budget **Planilha**.
 - **Preços**: **Preços SINAPI** (the state's price base) and the official **Planilha da Caixa**.
+- **Cronograma**: the construction schedule with its critical path, costs and S curve, as a workbook, and **4D**: the
+  model shown as it is built, month by month.
+- **Entrega**: the delivery folder (sheets, models, memorials and workbooks, with what to check), the DWG layer
+  standards and **Renumerar folhas**.
 - **Documentos**: **Memorial descritivo**, **Memorial de cálculo**, **Materiais**, **Acessibilidade** (NBR 9050),
-  **Áreas mínimas** and **Desempenho** (NBR 15575).
+  **Áreas mínimas**, **Desempenho** (NBR 15575) and a draft of the **ART / RRT**.
 - **Normas**: the standards the project follows, and **Normas do Brasil** to apply them.
 - **Ajuda**: **Aprender a projetar**.
 
@@ -208,40 +302,13 @@ All on the house of the video, calculated by the program.
 - **Colisões**: the systems against the structure, the architecture and each other. Each clash is numbered over the 3D
   view and listed; runs embedded in walls and slabs, and runs through the holes of a beam, are counted apart.
 
-### Hidrossanitário (Plumbing)
-
-![Hidrossanitário tab](images/tab-plumbing.png)
-
-- **Tubulação e peças**: pipes, plumbing fixtures, pipe fittings and pipe accessories, drawn in Colisio's systems.
-
-### Elétrico (Electrical)
-
-![Elétrico tab](images/tab-electrical.png)
-
-- **Elétrico**: electrical equipment, devices, lighting fixtures, circuits and the panel schedule.
-- **Símbolos**: plan symbols loaded as families.
-- **Eletrodutos e fios**: conduits, cable trays and wires.
-
-### SPDA (Lightning protection)
-
-![SPDA tab](images/tab-lightning.png)
-
-- **Captação e descida**: air terminals and down conductors.
-- **Aterramento**: ground rods, inspection boxes and ground conductors.
-
-### Lógica, Dados e Voz (Data and voice)
-
-![Lógica, Dados e Voz tab](images/tab-data-voice.png)
-
-- **Pontos e equipamentos**: data and voice outlets, racks and patch panels.
-- **Cabeamento**: cable trays and cabling.
-
 ### Inserir (Insert)
 
 ![Inserir tab](images/tab-insert.png)
 
 - **Vincular**: link another project, a point cloud, or a CAD drawing.
 - **Importar**: import a CAD drawing (DWG, DXF) or a 3D model (OBJ, glTF) as a family.
+- **Biblioteca**: **Famílias do Colisio** — doors, windows, fixtures and equipment, brought into the project.
 
 ### Anotar (Annotate)
 
@@ -250,13 +317,18 @@ All on the house of the video, calculated by the program.
 - **Cota**: aligned, linear, angular, radial, diameter and arc-length dimensions, spot elevations and coordinates.
 - **Detalhe**: detail lines, insulation, revision clouds, detail groups and repeating details.
 - **Região**: filled and masking regions. **Texto**, **Medir**, and tags by category or for everything.
+- **Anotação**: **Chamada** (callouts), **Planta de cobertura**, **Quadro de esquadrias**, **Legenda**, room tags with
+  several fields and the **Norte** (north arrow).
 
-### Volumetria (Massing)
+### Volumetria (Massing & Site)
 
 ![Volumetria tab](images/tab-massing.png)
 
 - **Massa conceitual**: masses and showing them.
 - **Modelo por face**: mass floors, and walls, floors and roofs made on a mass's faces, updated when it changes.
+- **Terreno**: a survey imported from points or DWG contours, toposolids, platforms, earthwork with cut and fill
+  balanced, and its memorial.
+- **Energia**: the building's energy model, and its export to gbXML (EnergyPlus, OpenStudio).
 
 ### Collaborate
 
@@ -268,10 +340,14 @@ All on the house of the video, calculated by the program.
 
 ![Vista tab](images/tab-view.png)
 
-- **Gráficos**: Visibility/Graphics, filters, view templates, thin lines and the dark canvas.
-- **Criar**: crop, 3D views, duplicate views, sections, elevations, cameras and schedules.
-- **Composição de folha**: sheets, title blocks and placing views on them.
-- **Janelas**: close inactive views, the interface's palettes, and the **Publisher** (PDF and other formats in sets).
+- **Gráficos**: Visibility/Graphics, filters, view templates, thin lines, the dark canvas, the graphic display options
+  (edges, ambient shadows, and shadows cast by the sun at the project's place, date and hour), and **Camadas** (the view
+  by discipline and by system).
+- **Criar**: crop, 3D views, duplicate views, sections, elevations (four at once), cameras, walkthroughs (a video
+  through camera views) and schedules.
+- **Composição de folha**: sheets, title blocks, placing views on them, and the sheets' issues and revisions.
+- **Janelas**: views side by side, close inactive views, the interface's palettes, and the **Publisher** (PDF and other
+  formats in sets).
 
 ### Gerenciar (Manage)
 
@@ -280,8 +356,9 @@ All on the house of the video, calculated by the program.
 - **Materiais**, **Favoritos** and **Plugins**.
 - **Configurações**: project information and parameters, purge unused, annotation settings, technical standards, building
   codes, electrical settings, object styles, snaps, project units, keyboard shortcuts, room area calculation, the
-  project's language and the classification manager.
-- **Localização do projeto**: link a model, and the project's location (base point, survey point, shared coordinates).
+  project's language and the classification manager; and the engine (**Motor**: whether it answers).
+- **Localização do projeto**: link a model, and the project's location (base point, survey point, shared coordinates,
+  the place on the map).
 - **Consulta**: select by ID and the IDs of the selection. **Fases**, **Opções de projeto** and **Executar roteiro**.
 
 ### PyAddins
@@ -294,9 +371,14 @@ All on the house of the video, calculated by the program.
 
 ![Modificar tab](images/tab-modify.png)
 
-- **Selecionar** and **Filtro**; **Propriedades** and type properties; the clipboard; **Criar grupo**.
+- **Selecionar** and **Filtro**; **Propriedades** and type properties; the clipboard; **Criar grupo**, a whole level
+  grouped, and model groups loaded from a project file, saved to one and reloaded.
+- **Geometria**: **Unir**, **Cortar**, **Desunir** and **Alternar ordem** — a column cuts the beam, the beam the slab, in
+  3D, sections and quantities; **No eixo** (walls onto the structure's axes), **Assentar** (devices onto wall faces) and
+  **Endireitar** (what came in almost square made square).
 - **Vista**: hide elements or categories, and override graphics.
-- **Modificar**: align, split, mirror, move, copy, rotate, trim and extend, array and delete.
+- **Modificar**: align, split (also with a gap, for walls, beams and pipes), mirror, move, copy, rotate, scale, trim and
+  extend (also to a corner, for beams), offset, array and delete. A beam's holes stay where they are.
 - **Demolir** (phases), **Pintar** and **Remover pintura** (a face's material).
 
 ---
@@ -308,16 +390,17 @@ All on the house of the video, calculated by the program.
 | Project | `.colisio` (also `.bimc`), templates | `.colisio` (with a recovery copy), templates |
 | BIM | IFC (open), Revit `.rvt`, other projects linked | IFC4, IFC2x3 |
 | CAD | DWG, DXF (import or link, underlay) | DWG, DXF |
-| Documents and pictures | — | PDF (vector), SVG, PNG, JPG, JPEG XL |
+| Documents and pictures | — | PDF (vector), SVG, PNG, JPG, JPEG XL, walkthrough video (AVI) |
 | 3D | OBJ and glTF as families | glTF (`.glb`), OBJ, STL |
-| Survey | point clouds PTS, XYZ, PLY, LAS, E57 | — |
+| Survey | point clouds PTS, XYZ, PLY, LAS, E57; survey points (TXT, CSV, XYZ) and contours (DXF, DWG) | — |
+| Energy | — | gbXML (EnergyPlus, OpenStudio) |
 | Data | SINAPI price base, the official SINAPI workbook (XLSX) | schedules and budget (XLSX, ODS, CSV), BCF |
 
 ## Standards
 
 Colisio designs and checks by the Brazilian ABNT standards, among them: **structures** NBR 6118, 6120, 6122 and 6123;
-**building systems** NBR 5626, 8160, 7229, 10844, 15526, 10897, 5410, 5419, 14565 and 16401; **architecture and
-performance** NBR 9050 and 15575. A new project starts under the Brazilian standards (**Gestão → Normas do Brasil**).
+**steel and frame** NBR 8800, 14762, 16970 and 16936; **building systems** NBR 5626, 8160, 7229, 10844, 15569, 15527,
+15526, 10897, 5410, 5419, 14565 and 16401; **architecture, drawings and performance** NBR 6492, 16752, 9050 and 15575. A new project starts under the Brazilian standards (**Gestão → Normas do Brasil**).
 
 All results are design aids and **must be checked by a licensed professional**.
 
