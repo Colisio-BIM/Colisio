@@ -27,6 +27,7 @@ on the camera's side is hidden (Hide Element), so the inside shows. **[Full vide
 ## Contents
 
 - [Colisio 1.0](#colisio-10)
+- [What's new in 1.0.12](#whats-new-in-1012)
 - [What's new in 1.0.11](#whats-new-in-1011)
 - [Highlights](#highlights)
 - [Download and install](#download-and-install)
@@ -51,9 +52,21 @@ calculates and draws — the concrete structure, the building systems, the budge
 `.colisio` files of a new kind. The earlier program, Colisio 1.9, is still available (see
 [Projects of Colisio 1.9](#projects-of-colisio-19)).
 
+## What's new in 1.0.12
+
+The ribbon fully in Portuguese.
+
+- **Folded panels keep their names whole.** In a narrow window a folded panel's name breaks only between words or after a
+  hyphen; a word wider than the button gets smaller letters instead of being cut in the middle.
+- **Labels left in English are now in Portuguese**: the **Colaborar** tab, the room separator, building codes, toposolid,
+  property line, the publisher, the scripts' buttons, and those of the family editor and of the stair tool.
+- **The work plane** is named in the window's language in the 3D view's control bar, the Work Plane dialog and Properties.
+
+The calculations and the engine did not change: projects give the same results as in 1.0.11.
+
 ## What's new in 1.0.11
 
-Everything since 1.0.1, the last version published here.
+Everything since 1.0.1.
 
 - **The tabs are the program's, as in Revit.** Concrete is part of **Estrutura**, and the building-system tabs
   (plumbing, electrical, lightning protection, data and the Colisio's own) are one **Sistemas** tab. The secondary tools
@@ -330,9 +343,9 @@ the same role or in a panel of their own after them. In order on the ribbon:
   balanced, and its memorial.
 - **Energia**: the building's energy model, and its export to gbXML (EnergyPlus, OpenStudio).
 
-### Collaborate
+### Colaborar (Collaborate)
 
-![Collaborate tab](images/tab-collaborate.png)
+![Colaborar tab](images/tab-collaborate.png)
 
 - **Co-Work**: work on the same project with other people on the network (see [Teamwork](#teamwork)).
 
@@ -346,7 +359,7 @@ the same role or in a panel of their own after them. In order on the ribbon:
 - **Criar**: crop, 3D views, duplicate views, sections, elevations (four at once), cameras, walkthroughs (a video
   through camera views) and schedules.
 - **Composição de folha**: sheets, title blocks, placing views on them, and the sheets' issues and revisions.
-- **Janelas**: views side by side, close inactive views, the interface's palettes, and the **Publisher** (PDF and other
+- **Janelas**: views side by side, close inactive views, the interface's palettes, and the **Publicador** (Publisher: PDF and other
   formats in sets).
 
 ### Gerenciar (Manage)
@@ -365,7 +378,8 @@ the same role or in a panel of their own after them. In order on the ribbon:
 
 ![PyAddins tab](images/tab-pyaddins.png)
 
-- **Scripts**: the Player, **Recarregar**, **Python** and **New Script**. **Executar**: stop and restart.
+- **Scripts**: the **Executor** (the scripts' player), **Recarregar**, **Python** and **Novo script**. **Executar**: stop and
+  restart.
 
 ### Modificar (Modify)
 
@@ -422,7 +436,7 @@ Colisio 1.9.
 
 ## Teamwork
 
-**Collaborate → Co-Work** lets several people work on the same project at once over the local network: the host shares
+**Colaborar → Co-Work** lets several people work on the same project at once over the local network: the host shares
 a join code, guests join with it, every change reaches everyone, and each person undoes their own edits. No server is
 needed.
 
