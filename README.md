@@ -27,12 +27,14 @@ on the camera's side is hidden (Hide Element), so the inside shows. **[Full vide
 ## Contents
 
 - [Colisio 1.0](#colisio-10)
+- [What's new in 1.0.13](#whats-new-in-1013)
 - [What's new in 1.0.12](#whats-new-in-1012)
 - [What's new in 1.0.11](#whats-new-in-1011)
 - [Highlights](#highlights)
 - [Download and install](#download-and-install)
 - [Updates](#updates)
 - [Screenshots](#screenshots)
+- [Automatic detailing](#automatic-detailing)
 - [The interface](#the-interface)
 - [Ribbon tabs, one by one](#ribbon-tabs-one-by-one)
 - [File formats](#file-formats)
@@ -51,6 +53,26 @@ Colisio 1.0 is a new program: a full BIM modeller with a Revit-style workflow, a
 calculates and draws — the concrete structure, the building systems, the budget and the sheets. Its projects are
 `.colisio` files of a new kind. The earlier program, Colisio 1.9, is still available (see
 [Projects of Colisio 1.9](#projects-of-colisio-19)).
+
+## What's new in 1.0.13
+
+Structural masonry, and an MCP server of Colisio's own.
+
+- **The Alvenaria estrutural (structural masonry) tab**, by ABNT NBR 16868 (parts 1, 2 and 3), apart from concrete. It
+  models and calculates in the same model:
+  - load-bearing and partition walls in a block family, and the architecture's masonry converted to them;
+  - a model check of modulation, courses, lintels, support, bonding, joints and pipes;
+  - the concrete transfer storey under the masonry;
+  - vertical loads point by point, wind and out-of-plumb on the shear walls, and the design with grout and
+    reinforcement;
+  - each wall paged in courses and blocks, with its sheets and quantities, priced by SINAPI;
+  - results over the 3D view, the memorial, the site control and a new *Aprender a projetar* track.
+- **The MCP server is `colisio-mcp.exe`**, installed with the program. It connects an AI assistant to the project open in
+  the window, and finds the window by itself at each request. `colisio-<version>.mcpb` is the same server as a Claude
+  Desktop extension. An assistant connected before needs connecting again with the command **File → Settings → Agents**
+  shows.
+- **Fixed in the calculation.** Concrete-block walls weighed as solid concrete; they now weigh as blocks. Calculate again
+  any project that has them.
 
 ## What's new in 1.0.12
 
@@ -125,6 +147,8 @@ Everything since 1.0.1.
   deflections and critical points. Beam systems on slabs, footings generated from the analysis, columns taken down to
   them, tie beams, strip footings, rafts, retaining walls and water tanks. Reinforcement in 3D, with an editor for each
   piece, bars and welded mesh placed by hand, formwork and reinforcement sheets and the calculation report.
+- **Structural masonry, modelled and calculated.** Block walls by NBR 16868, from the model check to the paging of every
+  wall, its sheets, quantities and budget, with the concrete transfer storey under them.
 - **Steel, steel frame and wood frame.** Steel columns, beams, purlins, trusses and a whole portal-frame shed, calculated
   with their connections and fabrication sheets; steel frame and wood frame walls, floors and roofs, panelled, and a
   masonry project converted to frame and back.
@@ -138,7 +162,7 @@ Everything since 1.0.1.
 - **Quantities, budget and schedule.** Quantities taken from the model and a budget priced by the SINAPI of the
   project's state, with BDI, the budget sheet, and the descriptive and calculation memorials; the construction schedule
   and the model shown in 4D, month by month; the delivery folder with every sheet, model and memorial.
-- **Learn by doing.** *Aprender a projetar* (Gestão → Ajuda): 9 tracks and 66 steps, each checked in your own project,
+- **Learn by doing.** *Aprender a projetar* (Gestão → Ajuda): 10 tracks and 75 steps, each checked in your own project,
   with "show me where" on the ribbon and a teaching house to start from.
 - **Fast and safe.** A native program: large projects open on their own thread, the window keeps drawing while the
   engine calculates, every change is a step you can undo, and autosave keeps a recovery copy.
@@ -182,6 +206,64 @@ All on the house of the video, calculated by the program.
 | **Água** — each run of cold water with its weights, flow, diameter, speed and pressure, by NBR 5626. | **Fittings** — each one a part of the model, named and sized as it is bought, in the colour of its system. |
 | ![Reinforcement editor](images/rebar-editor.png) | ![Aprender a projetar](images/learn.png) |
 | **Editar armadura** — a piece's bars as calculated, edited by hand and checked again. | **Aprender a projetar** — the step in hand, what is missing, and where on the ribbon to find it. |
+
+## Automatic detailing
+
+Every drawing below was made by Colisio from the model, with no line drawn by hand. One button per discipline lays out
+its sheets, with the title block, legends, sizing tables and material lists; pressed again after a change, it lays
+them out again, up to date. Architecture, structure and building systems come from the house of the video (79 sheets). Masonry, steel and
+frame come from small sample projects. Each image is the drawing area of a sheet, without the paper round it: click it
+to see it full size.
+
+| Discipline | Button | Sheets |
+|---|---|---|
+| Architecture | Arquitetura → Pranchas de arquitetura | `ARQ`, by NBR 6492 |
+| Concrete structure | Estrutura → Desenhos → Fôrmas, Armação | `EST` |
+| Structural masonry | Alvenaria estrutural → Paginação → Pranchas | `ALV` |
+| Steel | Metálica → Saídas → Pranchas de fabricação | `MET` |
+| Steel frame, wood frame | Steel frame / Wood frame → Quadros e saídas → Pranchas de painéis | `LSF`, `LWF` |
+| Building systems | Sistemas → Saídas → Pranchas | `HID`, `SAN`, `ELE`, `GAS`, `COM`, `CLI`, `SPDA` |
+
+### Architecture and structure
+
+| | |
+|---|---|
+| ![ARQ-02: floor plans of the three storeys](images/detailing/arch-plans.png) | ![ARQ-05: section A](images/detailing/arch-section.png) |
+| **ARQ-02 Plantas baixas**: the three storeys, with rooms, areas and dimensions. | **ARQ-05 Corte A**: levels, slabs, beams, stairs and the water tank. |
+| ![EST-101: footings with their reinforcement](images/detailing/structure-foundations.png) | ![EST-402: beams with their reinforcement](images/detailing/structure-beams.png) |
+| **EST-101 Armação das fundações**: each footing in plan and section, with the bar list and steel summary. | **EST-402 Armação das vigas** (part of the sheet): bars, stirrups and sections of each beam. |
+| ![EST-601: stairs with winders and their reinforcement](images/detailing/structure-stairs.png) | |
+| **EST-601 Armação das escadas**: the formwork plan of the stair with winders, and the reinforcement of each flight and of the winders. | |
+
+### Structural masonry, steel and frame
+
+| | |
+|---|---|
+| ![ALV-01: first and second courses](images/detailing/masonry-courses.png) | ![ALV-02: elevation of every wall, block by block](images/detailing/masonry-elevations.png) |
+| **ALV-01 Fiadas**: the first and second courses in plan, each block coloured by kind. | **ALV-02 Elevações**: every wall paged block by block, with lintels, bond beams and the block count. |
+| ![MET-03: fabrication drawing of a steel column](images/detailing/steel-piece.png) | ![LSF-01: steel frame panels on plan, with the panel list](images/detailing/steel-frame-plan.png) |
+| **MET-03 Peça de fabricação**: one column of the shed, with its base plate, holes and notes. | **LSF-01 Planta dos painéis**: the steel frame panels on plan, and the table of panels. |
+| ![LSF-02: steel frame panels](images/detailing/steel-frame-panels.png) | ![LWF-02: wood frame panels](images/detailing/wood-frame-panels.png) |
+| **LSF-02 Painéis**: each panel's studs and tracks, dimensioned, with its cut list. | **LWF-02 Painéis**: the same for wood frame: studs, plates and blocking. |
+
+### Building systems, one by one
+
+| | |
+|---|---|
+| ![HID-AF-01: cold water on the ground floor](images/detailing/cold-water-plan.png) | ![HID-AF-05: cold water isometric and sizing table](images/detailing/cold-water-isometric.png) |
+| **Cold water** (HID-AF-01): the runs on plan, with diameters and fixtures. | **Cold water** (HID-AF-05): the isometric and the sizing table by NBR 5626 (weights, flow, diameter, speed, pressure). |
+| ![HID-AQ-03: hot water on the second floor](images/detailing/hot-water-plan.png) | ![HID-AQ-05: hot water isometric and sizing table](images/detailing/hot-water-isometric.png) |
+| **Hot water** (HID-AQ-03): from the solar boiler to the shower and the basin. | **Hot water** (HID-AQ-05): the isometric and its sizing table. |
+| ![HID-ANP-01: rainwater reuse on the ground floor](images/detailing/rainwater-reuse-plan.png) | ![SAN-ESG-01: sewer on the ground floor](images/detailing/sewer-plan.png) |
+| **Rainwater reuse** (HID-ANP-01): the first-flush filter, the cistern and the non-potable runs. | **Sewer** (SAN-ESG-01): branches, stacks, inspection boxes and the slope to the street, by NBR 8160. |
+| ![SAN-PLU-01: storm water on the ground floor](images/detailing/storm-water-plan.png) | ![GAS-02: gas on the first floor](images/detailing/gas-plan.png) |
+| **Storm water** (SAN-PLU-01): downpipes and the ground run, by NBR 10844. | **Gas** (GAS-02): from the riser to the cooker, by NBR 15526. |
+| ![ELE-01: electrical on the ground floor](images/detailing/electrical-plan.png) | ![ELE-05: load table and single-line diagram](images/detailing/electrical-diagram.png) |
+| **Electrical** (ELE-01): points, switches, sockets and conduits, with circuits and wires. | **Electrical** (ELE-05): the load table and the single-line diagram of the panel, by NBR 5410, with the PV inverter. |
+| ![COM-01: communications on the ground floor](images/detailing/communications-plan.png) | ![CLI-03: air conditioning on the second floor](images/detailing/hvac-plan.png) |
+| **Communications** (COM-01): data, TV, sound, CCTV and intercom points and their conduits. | **Air conditioning** (CLI-03): split units and the bathroom's exhaust fan. |
+| ![SPDA-01: lightning protection on the ground floor](images/detailing/lightning-protection-plan.png) | |
+| **Lightning protection** (SPDA-01): the down conductors and the earth ring, by NBR 5419. | |
 
 ## The interface
 
@@ -240,13 +322,31 @@ the same role or in a panel of their own after them. In order on the ribbon:
 - **Fundação**: isolated and strip footings; **Gerar sapatas** from the analysis, **Pilares às sapatas**,
   **Baldrames**, **Sapata corrida**, **Radier** and **Solo**.
 - **Peças especiais**: **Arrimo** (retaining walls), **Reservatório** (water tanks), trussed and ribbed slabs with
-  drop panels, water-tank bases and structural masonry.
+  drop panels, and water-tank bases.
 - **Resultados**: **Momentos**, **Cortantes**, **Normais**, **Flechas** and **Pontos críticos** drawn over the 3D view,
   and **Viga 2D**.
 - **Desenhos**: **Fôrmas** and **Armação** — the formwork and reinforcement sheets, in the program's sheets or as PDF.
 - **Documentos**: the calculation **Memorial** and its **Resumo**.
 
 ![Estrutura tab — bending moments over the 3D view, the roof hidden](images/tab-structure-results.png)
+
+### Alvenaria estrutural (Structural masonry)
+
+![Alvenaria estrutural tab](images/tab-masonry.png)
+
+By ABNT NBR 16868, apart from the concrete structure.
+
+- **Cálculo**: **Dados da alvenaria** (unit, mortar bedding, mortar, grout, steel and the block × prism series),
+  **Calcular**, and **Especificar blocos**, which writes each storey's strength on the walls.
+- **Modelo**: **Parede portante** and **Parede de vedação** in a block family (M15 and M20, 14 and 19 cm),
+  **Converter paredes** from the architecture, **Conferir modelo** (modulation, courses, lintels and sills, support,
+  continuity, bonding, movement and control joints, pipes inside load-bearing walls) and **Transição**, the concrete
+  storey under the masonry, calculated by the structure's **Calcular**.
+- **Paginação**: **Paginar** (each wall in courses and blocks, with the bonding, channel blocks, bars and electrical
+  points), **Pranchas** (the 1st and 2nd course plans, the elevations and the quantities) and **Quantitativo** (blocks,
+  grout, mortar and steel), which the SINAPI budget also prices.
+- **Resultados**: loads, stresses and bracing in X and Y, drawn over the 3D view.
+- **Documentos**: the **Memorial** and the site control (**Controle da obra**: lots, prisms and test results).
 
 ### Metálica (Steel)
 
@@ -412,7 +512,7 @@ the same role or in a panel of their own after them. In order on the ribbon:
 
 ## Standards
 
-Colisio designs and checks by the Brazilian ABNT standards, among them: **structures** NBR 6118, 6120, 6122 and 6123;
+Colisio designs and checks by the Brazilian ABNT standards, among them: **structures** NBR 6118, 6120, 6122 and 6123; **structural masonry** NBR 16868;
 **steel and frame** NBR 8800, 14762, 16970 and 16936; **building systems** NBR 5626, 8160, 7229, 10844, 15569, 15527,
 15526, 10897, 5410, 5419, 14565 and 16401; **architecture, drawings and performance** NBR 6492, 16752, 9050 and 15575. A new project starts under the Brazilian standards (**Gestão → Normas do Brasil**).
 
@@ -428,9 +528,14 @@ Colisio 1.9.
 ## AI assistants and scripts
 
 - **MCP server.** An assistant such as Claude or Codex can read, build and check the project open in the window, with
-  every command of the program and every Colisio calculation as its tools: **File → Settings → Agents** opens the
+  every command of the program and every Colisio calculation as its tools. **File → Settings → Agents** opens the
   agents' port, on this computer only, and shows the command to give the assistant. Agents can also be allowed only to
-  read.
+  read. The server is `colisio-mcp.exe`, in the program's folder:
+  - in Claude Code, `claude mcp add colisio -- "C:\Program Files\Colisio\colisio-mcp.exe"`;
+  - in Claude Desktop, the release's `colisio-<version>.mcpb` extension.
+
+  It finds the window by itself at each request, so Colisio may open after the assistant. Given a file
+  (`colisio-mcp project.colisio`), it works on a project of its own.
 - **AI chat.** The Assistant palette talks about the open project with the provider you choose, on your own key.
 - **Python scripts.** The PyAddins tab runs your own Python scripts on the model.
 
