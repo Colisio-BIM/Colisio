@@ -5,12 +5,19 @@ quantities and budget, drawings and coordination, in one model.**
 
 [![Latest release](https://img.shields.io/github/v/release/Colisio-BIM/Colisio?label=download&color=1a73e8)](https://github.com/Colisio-BIM/Colisio/releases/latest)
 ![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011%20(64--bit)-0078d4)
+![Status](https://img.shields.io/badge/status-in%20development-e8710a)
 
 ![Colisio — a three-storey row house in cutaway: architecture, concrete structure and building systems in the 3D view](images/colisio-sobrado.png)
 
 > **Language and codes.** The interface is in **Brazilian Portuguese** or **English** (File → Settings → Interface). The
 > calculations follow the Brazilian **ABNT NBR** standards, so drawings, sheets and calculation reports come out in
 > Portuguese. Button names on this page are the Portuguese ones, as the screenshots show them.
+
+> **A project in progress.** Colisio is under active development: new tools and corrections come out every few days,
+> and some parts are still being finished. Every drawing, calculation and quantity it makes must be checked by the
+> responsible engineer or architect before it goes to the site. Found something wrong? **[Open an
+> issue](https://github.com/Colisio-BIM/Colisio/issues)** — each defect found in a real project becomes a rule the
+> program follows from then on, for every project, not a fix of that one drawing.
 
 ## Watch: a house built and calculated
 
@@ -211,7 +218,7 @@ All on the house of the video, calculated by the program.
 
 Every drawing below was made by Colisio from the model, with no line drawn by hand. One button per discipline lays out
 its sheets, with the title block, legends, sizing tables and material lists; pressed again after a change, it lays
-them out again, up to date. Architecture, structure and building systems come from the house of the video (79 sheets). Masonry, steel and
+them out again, up to date. Architecture, structure and building systems come from the house of the video (82 sheets). Masonry, steel and
 frame come from small sample projects. Each image is the drawing area of a sheet, without the paper round it: click it
 to see it full size.
 
@@ -222,7 +229,7 @@ to see it full size.
 | Structural masonry | Alvenaria estrutural → Paginação → Pranchas | `ALV` |
 | Steel | Metálica → Saídas → Pranchas de fabricação | `MET` |
 | Steel frame, wood frame | Steel frame / Wood frame → Quadros e saídas → Pranchas de painéis | `LSF`, `LWF` |
-| Building systems | Sistemas → Saídas → Pranchas | `HID`, `SAN`, `ELE`, `GAS`, `COM`, `CLI`, `SPDA` |
+| Building systems | Sistemas → Saídas → Pranchas | `HID`, `SAN`, `ELE`, `GAS`, `COM`, `CLI`, `SPDA`, `PPCI` |
 
 ### Architecture and structure
 
@@ -262,8 +269,8 @@ to see it full size.
 | **Electrical** (ELE-01): points, switches, sockets and conduits, with circuits and wires. | **Electrical** (ELE-05): the load table and the single-line diagram of the panel, by NBR 5410, with the PV inverter. |
 | ![COM-01: communications on the ground floor](images/detailing/communications-plan.png) | ![CLI-03: air conditioning on the second floor](images/detailing/hvac-plan.png) |
 | **Communications** (COM-01): data, TV, sound, CCTV and intercom points and their conduits. | **Air conditioning** (CLI-03): split units and the bathroom's exhaust fan. |
-| ![SPDA-01: lightning protection on the ground floor](images/detailing/lightning-protection-plan.png) | |
-| **Lightning protection** (SPDA-01): the down conductors and the earth ring, by NBR 5419. | |
+| ![SPDA-01: lightning protection on the ground floor](images/detailing/lightning-protection-plan.png) | ![PPCI-01: sprinkler heads on the ground floor](images/detailing/fire-protection-plan.png) |
+| **Lightning protection** (SPDA-01): the down conductors and the earth ring, by NBR 5419. | **Fire protection** (PPCI-01): sprinkler heads room by room, spaced by NBR 10897 (the pipes to them are drawn with the Pipe tool). |
 
 ## The interface
 
