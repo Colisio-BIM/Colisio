@@ -34,6 +34,7 @@ on the camera's side is hidden (Hide Element), so the inside shows. **[Full vide
 ## Contents
 
 - [Colisio 1.0](#colisio-10)
+- [What's new in 1.0.15](#whats-new-in-1015)
 - [What's new in 1.0.13](#whats-new-in-1013)
 - [What's new in 1.0.12](#whats-new-in-1012)
 - [What's new in 1.0.11](#whats-new-in-1011)
@@ -58,8 +59,31 @@ on the camera's side is hidden (Hide Element), so the inside shows. **[Full vide
 
 Colisio 1.0 is a new program: a full BIM modeller with a Revit-style workflow, and inside it everything Colisio
 calculates and draws — the concrete structure, the building systems, the budget and the sheets. Its projects are
-`.colisio` files of a new kind. The earlier program, Colisio 1.9, is still available (see
+`.colisio` files of a new kind. Projects of the earlier program, Colisio 1.9, open in it converted (see
 [Projects of Colisio 1.9](#projects-of-colisio-19)).
+
+## What's new in 1.0.15
+
+Projects of Colisio 1.9 open by themselves, and the MCP server shows the assistant every button of every tab.
+
+- **Projects of Colisio 1.9 open in Colisio 1.0**, without 1.9 installed. **File → Open** converts one as a separate task,
+  with Cancel, and a report says what came in and what didn't. It brings:
+  - the whole model, in the main option of each design option set, with the elements' data and the joins;
+  - the room separators, the railings, the loads, the bars placed by hand and the welded meshes;
+  - the property line, the grids, the georeference, the Project Information and Colisio's criteria and data.
+
+  Floor finishes and wall claddings become the program's own pieces (**Arquitetura → Revestimento**), tiled ones with
+  their layout as the floor's pattern. The networks come in with each system's colours and the fittings drawn. More in
+  [Projects of Colisio 1.9](#projects-of-colisio-19).
+- **Each tab is an MCP tool.** The MCP server gives the assistant each tab of the window (Arquitetura, Estrutura,
+  Sistemas, Gestão…) as a tool, with every button of the tab and what it does. Before, the assistant saw only the
+  modelling tools.
+- **Other changes.**
+  - The Beam tool says what the calculation does with a beam off the columns' axis.
+  - A view paints the runs and fittings of every system, so **Desenhar conexões** works in projects with many systems.
+  - An IFC railing that rises along a stair has the handrail's height.
+  - In 3D, a column of a type with a material has the material's colour.
+  - Sprinklers are placed with the library's family, and the ART data works again.
 
 ## What's new in 1.0.13
 
@@ -527,15 +551,27 @@ All results are design aids and **must be checked by a licensed professional**.
 
 ## Projects of Colisio 1.9
 
-Colisio 1.0 does not open projects of Colisio 1.9, the earlier program: they go on in Colisio 1.9, which stays available
-in **[release 1.9.76](https://github.com/Colisio-BIM/Colisio/releases/tag/v1.9.76)**. When Colisio 1.9 is installed on
-the same computer, a project of it opened in Colisio 1.0 is handed to it. A project saved by Colisio 1.0 does not open in
-Colisio 1.9.
+Since 1.0.15, Colisio 1.0 converts a project of Colisio 1.9, the earlier program, when it is opened. Colisio 1.9 doesn't
+need to be installed.
+
+- **What comes in.** The model, in the main option of each design option set, with the elements' data and the joins. With
+  it:
+  - the room separators, the railings, the loads, the bars placed by hand and the welded meshes;
+  - floor finishes and wall claddings, as the program's own pieces;
+  - the property line, the grids, the georeference, the Project Information and Colisio's criteria and data;
+  - the networks, with each system's colours and the fittings drawn.
+- **The report.** When the conversion ends, a report says what came in and what didn't.
+- **The files.** The 1.9 file stays as it was. The converted project has no file yet: **Save** asks where to write it.
+- **For agents.** `colisio_projeto_19 {arquivo, path}` writes the converted project without touching the one open.
+
+A project saved by Colisio 1.0 does not open in Colisio 1.9, which stays available in
+**[release 1.9.76](https://github.com/Colisio-BIM/Colisio/releases/tag/v1.9.76)**.
 
 ## AI assistants and scripts
 
 - **MCP server.** An assistant such as Claude or Codex can read, build and check the project open in the window, with
-  every command of the program and every Colisio calculation as its tools. **File → Settings → Agents** opens the
+  every command of the program and every Colisio calculation as its tools: each tab of the window is a tool, with every
+  button of the tab. **File → Settings → Agents** opens the
   agents' port, on this computer only, and shows the command to give the assistant. Agents can also be allowed only to
   read. The server is `colisio-mcp.exe`, in the program's folder:
   - in Claude Code, `claude mcp add colisio -- "C:\Program Files\Colisio\colisio-mcp.exe"`;
